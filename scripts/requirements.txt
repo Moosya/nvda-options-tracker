@@ -1,0 +1,4 @@
+# No external dependencies required - uses only Python standard library
+# The script uses: csv, datetime, json, os, importlib, zoneinfo
+# Note: This script requires Yahoo Finance raw data files in scripts/history-raw-13/
+# and scripts/update.py with helper functions

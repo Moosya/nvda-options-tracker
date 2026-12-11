@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NVDA Call Options Paper Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>NVDA Call Options Paper Tracker</h1>
+            <div class="header-meta">
+                <div class="latest-date">Latest data: <span id="latestDate">Loading...</span></div>
+                <div class="disclaimer">Paper trading for learning only — not investment advice</div>
+            </div>
+        </header>
+
+        <section class="kpi-summary">
+            <div class="kpi-card">
+                <div class="kpi-label">NVDA</div>
+                <div class="kpi-value" id="nvdaClose">--</div>
+                <div class="kpi-change" id="nvdaChange">--</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">S&P 500</div>
+                <div class="kpi-value" id="sp500Close">--</div>
+                <div class="kpi-change" id="sp500Change">--</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Our 5 Basket</div>
+                <div class="kpi-value" id="our5Value">--</div>
+                <div class="kpi-change" id="our5Change">--</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Alek's 9 Basket</div>
+                <div class="kpi-value" id="alek9Value">--</div>
+                <div class="kpi-change" id="alek9Change">--</div>
+            </div>
+        </section>
+
+        <section class="chart-section">
+            <h2>Multi-Contract Performance</h2>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label>Basket Filter:</label>
+                    <div class="basket-tabs">
+                        <button class="basket-tab active" data-basket="all_13">All 13</button>
+                        <button class="basket-tab" data-basket="our_5">Our 5 ($150)</button>
+                        <button class="basket-tab" data-basket="alek_9">Alek's 9</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Metric:</label>
+                    <select id="metricSelect">
+                        <option value="pct_from_nov20">% Change from Nov 20 (Alek's pick)</option>
+                        <option value="pct_from_nov3">% Change from Nov 3</option>
+                        <option value="pct_from_dec9">% Change from Dec 9 (Baseline)</option>
+                        <option value="close">Option Close ($)</option>
+                        <option value="iv_computed">Computed IV (%)</option>
+                    </select>
+                </div>
+
+                <div class="control-group overlays" id="overlayControls">
+                    <label>Overlays:</label>
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" id="overlayNVDA" checked>
+                            <span>NVDA Stock</span>
+                        </label>
+                        <label>
+                            <input type="checkbox" id="overlaySP500" checked>
+                            <span>S&P 500</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contract-pills" id="contractPills"></div>
+
+            <div class="chart-container">
+                <canvas id="mainChart"></canvas>
+            </div>
+        </section>
+
+        <section class="chart-section">
+            <h2>Basket Comparison: Our 5 vs Alek's 9</h2>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label>View:</label>
+                    <select id="basketMetricSelect">
+                        <option value="value">$ Value (1 of each × 100)</option>
+                        <option value="pct_from_nov20">% Change from Nov 20</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="basketChart"></canvas>
+            </div>
+        </section>
+
+        <section class="table-section">
+            <h2>Contract Details</h2>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label>Filter:</label>
+                    <select id="tableFilterSelect">
+                        <option value="all_13">All 13</option>
+                        <option value="our_5">Our 5 ($150)</option>
+                        <option value="alek_9">Alek's 9</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="contractsTable">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-sort="label">Contract</th>
+                            <th>Basket</th>
+                            <th class="sortable numeric" data-sort="close">Latest Close</th>
+                            <th class="sortable numeric" data-sort="dayChange">Day %</th>
+                            <th class="sortable numeric" data-sort="vsNov20">vs Nov 20 %</th>
+                            <th class="sortable numeric" data-sort="vsNov3">vs Nov 3 %</th>
+                            <th class="sortable numeric" data-sort="iv">IV %</th>
+                            <th class="sortable numeric" data-sort="dte">DTE</th>
+                            <th class="sortable numeric" data-sort="volume">Volume</th>
+                        </tr>
+                    </thead>
+                    <tbody id="contractsTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="notes-section">
+            <h2>Notes & Methodology</h2>
+            <div class="notes-content">
+                <ul>
+                    <li><strong>Strike Selection:</strong> The $150 strike was selected from Dec 9's $132.82 close, so those calls were deep in the money in early November (NVDA traded at $206.69 on Nov 3).</li>
+                    <li><strong>Contract Availability:</strong> Dec 24, 2026 calls were listed on Nov 9–10, so earlier dates show missing data.</li>
+                    <li><strong>Price Basis:</strong> Prices are Yahoo Finance daily closes (last trade of the day), which can differ from bid/ask midpoints, especially on low-volume days.</li>
+                    <li><strong>Implied Volatility:</strong> IV is computed using Black-Scholes (European approximation) with r=4.24% and q=0.75%. This is our own calculation, not a published IV.</li>
+                    <li><strong>Key Events:</strong>
+                        <ul>
+                            <li>Nov 5: NVDA fell 9.26% to $181.60</li>
+                            <li>Nov 12: Huang resignation, NVDA fell 4.34% to $166.19</li>
+                            <li>Nov 20: Crisis low at $125.53 (-14.01%) — Alek's pick date</li>
+                            <li>Nov 23: Reinstatement rebound, NVDA rose 31.48% to $165.05</li>
+                            <li>Dec 9: Baseline date (NVDA $132.82)</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <footer>
+            <p>Generated from Yahoo Finance historical data. Paper tracking for learning only.</p>
+            <p>Source: <a href="https://github.com/Moosya/nvda-options-tracker" target="_blank">github.com/Moosya/nvda-options-tracker</a></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

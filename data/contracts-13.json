@@ -1,0 +1,184 @@
+{
+ "note": "Expanded 13-contract config for the dashboard/history build only. NOT read by update.py (which reads contracts.json). Do not rename over contracts.json without updating the daily routine and daily.csv schema handling.",
+ "baseline_date": "2026-12-09",
+ "iv_assumptions": {
+  "risk_free_rate": 0.04243,
+  "dividend_yield": 0.0075
+ },
+ "baskets": {
+  "our_5": {
+   "label": "Our 5 ($150 calls)",
+   "contracts": [
+    "NVDA270115C00150000",
+    "NVDA270319C00150000",
+    "NVDA270617C00150000",
+    "NVDA280121C00150000",
+    "NVDA290119C00150000"
+   ]
+  },
+  "alek_9": {
+   "label": "Alek's 9 calls",
+   "contracts": [
+    "NVDA261224C00145000",
+    "NVDA261224C00160000",
+    "NVDA270219C00150000",
+    "NVDA270219C00160000",
+    "NVDA280121C00150000",
+    "NVDA280121C00155000",
+    "NVDA280121C00160000",
+    "NVDA281215C00150000",
+    "NVDA281215C00160000"
+   ]
+  },
+  "all_13": {
+   "label": "All 13 unique",
+   "contracts": [
+    "NVDA270115C00150000",
+    "NVDA270319C00150000",
+    "NVDA270617C00150000",
+    "NVDA280121C00150000",
+    "NVDA290119C00150000",
+    "NVDA261224C00145000",
+    "NVDA261224C00160000",
+    "NVDA270219C00150000",
+    "NVDA270219C00160000",
+    "NVDA280121C00155000",
+    "NVDA280121C00160000",
+    "NVDA281215C00150000",
+    "NVDA281215C00160000"
+   ]
+  }
+ },
+ "contracts": [
+  {
+   "occ_symbol": "NVDA270115C00150000",
+   "label": "Jan 15, 2027 $150 call",
+   "expiry": "2027-01-15",
+   "strike": 150.0,
+   "type": "call",
+   "in_our_5": true,
+   "in_alek_9": false,
+   "shared": false
+  },
+  {
+   "occ_symbol": "NVDA270319C00150000",
+   "label": "Mar 19, 2027 $150 call",
+   "expiry": "2027-03-19",
+   "strike": 150.0,
+   "type": "call",
+   "in_our_5": true,
+   "in_alek_9": false,
+   "shared": false
+  },
+  {
+   "occ_symbol": "NVDA270617C00150000",
+   "label": "Jun 17, 2027 $150 call",
+   "expiry": "2027-06-17",
+   "strike": 150.0,
+   "type": "call",
+   "in_our_5": true,
+   "in_alek_9": false,
+   "shared": false
+  },
+  {
+   "occ_symbol": "NVDA280121C00150000",
+   "label": "Jan 21, 2028 $150 call",
+   "expiry": "2028-01-21",
+   "strike": 150.0,
+   "type": "call",
+   "in_our_5": true,
+   "in_alek_9": true,
+   "shared": true
+  },
+  {
+   "occ_symbol": "NVDA290119C00150000",
+   "label": "Jan 19, 2029 $150 call",
+   "expiry": "2029-01-19",
+   "strike": 150.0,
+   "type": "call",
+   "in_our_5": true,
+   "in_alek_9": false,
+   "shared": false
+  },
+  {
+   "occ_symbol": "NVDA261224C00145000",
+   "label": "Dec 24, 2026 $145 call",
+   "expiry": "2026-12-24",
+   "strike": 145.0,
+   "type": "call",
+   "in_our_5": false,
+   "in_alek_9": true,
+   "shared": false
+  },
+  {
+   "occ_symbol": "NVDA261224C00160000",
+   "label": "Dec 24, 2026 $160 call",
+   "expiry": "2026-12-24",
+   "strike": 160.0,
+   "type": "call",
+   "in_our_5": false,
+   "in_alek_9": true,
+   "shared": false
+  },
+  {
+   "occ_symbol": "NVDA270219C00150000",
+   "label": "Feb 19, 2027 $150 call",
+   "expiry": "2027-02-19",
+   "strike": 150.0,
+   "type": "call",
+   "in_our_5": false,
+   "in_alek_9": true,
+   "shared": false
+  },
+  {
+   "occ_symbol": "NVDA270219C00160000",
+   "label": "Feb 19, 2027 $160 call",
+   "expiry": "2027-02-19",
+   "strike": 160.0,
+   "type": "call",
+   "in_our_5": false,
+   "in_alek_9": true,
+   "shared": false
+  },
+  {
+   "occ_symbol": "NVDA280121C00155000",
+   "label": "Jan 21, 2028 $155 call",
+   "expiry": "2028-01-21",
+   "strike": 155.0,
+   "type": "call",
+   "in_our_5": false,
+   "in_alek_9": true,
+   "shared": false
+  },
+  {
+   "occ_symbol": "NVDA280121C00160000",
+   "label": "Jan 21, 2028 $160 call",
+   "expiry": "2028-01-21",
+   "strike": 160.0,
+   "type": "call",
+   "in_our_5": false,
+   "in_alek_9": true,
+   "shared": false
+  },
+  {
+   "occ_symbol": "NVDA281215C00150000",
+   "label": "Dec 15, 2028 $150 call",
+   "expiry": "2028-12-15",
+   "strike": 150.0,
+   "type": "call",
+   "in_our_5": false,
+   "in_alek_9": true,
+   "shared": false
+  },
+  {
+   "occ_symbol": "NVDA281215C00160000",
+   "label": "Dec 15, 2028 $160 call",
+   "expiry": "2028-12-15",
+   "strike": 160.0,
+   "type": "call",
+   "in_our_5": false,
+   "in_alek_9": true,
+   "shared": false
+  }
+ ]
+}

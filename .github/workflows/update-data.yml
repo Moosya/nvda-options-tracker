@@ -1,0 +1,46 @@
+name: Update Dashboard Data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 21 * * 1-5'
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          if [ -f scripts/requirements.txt ]; then
+            pip install -r scripts/requirements.txt
+          fi
+
+      - name: Run update script
+        run: |
+          cd scripts
+          if [ -f build_dashboard_data.py ]; then
+            python build_dashboard_data.py || echo "Update script failed - may need raw data files"
+          fi
+
+      - name: Commit and push if changed
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Update dashboard data [automated]"
+            git push
+          fi
