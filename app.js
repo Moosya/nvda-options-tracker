@@ -63,7 +63,7 @@ function updateKPIs() {
 
     const latestSp500 = sp500Series[sp500Series.length - 1];
     const prevSp500 = sp500Series[sp500Series.length - 2];
-    updateKPI('sp500Close', 'sp500Change', latestSp500.close, prevSp500.close);
+    updateKPI('sp500Close', 'sp500Change', latestSp500.close, prevSp500.close, '', 2);
 
     const latestOur5 = our5Daily[our5Daily.length - 1];
     const prevOur5 = our5Daily[our5Daily.length - 2];
@@ -79,7 +79,11 @@ function updateKPI(valueId, changeId, current, previous, prefix = '$', decimals 
     const changeEl = document.getElementById(changeId);
 
     if (current !== null && current !== undefined) {
-        valueEl.textContent = `${prefix}${current.toFixed(decimals)}`;
+        const formattedValue = current.toLocaleString('en-US', { 
+            minimumFractionDigits: decimals, 
+            maximumFractionDigits: decimals 
+        });
+        valueEl.textContent = `${prefix}${formattedValue}`;
     } else {
         valueEl.textContent = '--';
     }
@@ -141,12 +145,10 @@ function renderMainChart() {
 
     activeContracts.forEach((occ, index) => {
         const contract = dashboardData.contracts.find(c => c.occ_symbol === occ);
-        const data = contract.series
-            .filter(d => !d.missing)
-            .map(d => ({
-                x: d.date,
-                y: d[metric]
-            }));
+        const data = contract.series.map(d => ({
+            x: d.date,
+            y: d.missing ? null : d[metric]
+        }));
 
         datasets.push({
             label: contract.label,
@@ -408,13 +410,7 @@ function renderBasketChart() {
 }
 
 function renderContractsTable() {
-    const filterKey = document.getElementById('tableFilterSelect').value;
-    const contracts = filterKey === 'all_13' 
-        ? dashboardData.contracts 
-        : dashboardData.contracts.filter(c => 
-            filterKey === 'our_5' ? c.in_our_5 : c.in_alek_9
-        );
-
+    const contracts = getSortedFilteredContracts();
     const tbody = document.getElementById('contractsTableBody');
     const latestDate = dashboardData.metadata.window.end;
 
@@ -501,6 +497,10 @@ function sortTable(key) {
         currentSort.ascending = true;
     }
 
+    renderContractsTable();
+}
+
+function getSortedFilteredContracts() {
     const filterKey = document.getElementById('tableFilterSelect').value;
     const contracts = filterKey === 'all_13' 
         ? [...dashboardData.contracts] 
@@ -508,15 +508,19 @@ function sortTable(key) {
             filterKey === 'our_5' ? c.in_our_5 : c.in_alek_9
         );
 
+    if (!currentSort.key) {
+        return contracts;
+    }
+
     const latestDate = dashboardData.metadata.window.end;
 
-    contracts.sort((a, b) => {
+    return contracts.sort((a, b) => {
         const aData = a.series.find(d => d.date === latestDate && !d.missing);
         const bData = b.series.find(d => d.date === latestDate && !d.missing);
 
         let aVal, bVal;
 
-        switch(key) {
+        switch(currentSort.key) {
             case 'label':
                 aVal = a.label;
                 bVal = b.label;
@@ -563,9 +567,6 @@ function sortTable(key) {
             return currentSort.ascending ? aVal - bVal : bVal - aVal;
         }
     });
-
-    dashboardData.contracts = contracts;
-    renderContractsTable();
 }
 
 document.addEventListener('DOMContentLoaded', loadData);
