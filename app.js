@@ -2,6 +2,11 @@ let dashboardData = null;
 let mainChart = null;
 let basketChart = null;
 
+// Register Chart.js annotation plugin
+if (typeof Chart !== 'undefined' && typeof chartjsPluginAnnotation !== 'undefined') {
+    Chart.register(chartjsPluginAnnotation);
+}
+
 const COLORS = {
     nvda: '#76b900',
     sp500: '#4a90e2',
